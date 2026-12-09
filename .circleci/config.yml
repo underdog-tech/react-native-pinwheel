@@ -10,6 +10,9 @@ jobs:
     steps:
       - checkout:
           path: ~/react-native-pinwheel
+      - run:
+          name: Verify vendored iOS SDK
+          command: cd .. && bash scripts/check-ios-sdk.sh
       - run: cd ../ && npm i && npm pack && cd -
 #      - run:
 #          name: Remove package-lock hash for pkg because tarball will have a different hash than when built locally
@@ -58,11 +61,29 @@ jobs:
           name: NPM Install
           command: npm install
       - run:
-          name: NPM Prepublish
-          command: ./scripts/prepublish-test.sh
+          name: Ensure commit is latest main
+          command: |
+            git fetch origin main --depth=1
+            HEAD_SHA="$(git rev-parse HEAD)"
+            MAIN_SHA="$(git rev-parse FETCH_HEAD)"
+            if [ "$HEAD_SHA" != "$MAIN_SHA" ]; then
+              echo "ERROR: Refusing to publish stale commit $HEAD_SHA (origin/main is at $MAIN_SHA). Approve the latest workflow instead." >&2
+              exit 1
+            fi
       - run:
-          name: NPM Publish
-          command: npm publish
+          name: NPM Prepublish and Publish
+          command: |
+            set +e
+            ./scripts/prepublish-test.sh
+            status=$?
+            set -e
+            if [ "$status" -eq 0 ]; then
+              npm publish
+            elif [ "$status" -eq 10 ]; then
+              echo "Skipping npm publish (version already published)."
+            else
+              exit "$status"
+            fi
     # The resource_class feature allows configuring CPU and RAM resources for each job. Different resource classes are available for different executors. https://circleci.com/docs/2.0/configuration-reference/#resourceclass
     resource_class: large
 
@@ -71,10 +92,17 @@ workflows:
     jobs:
       - test:
           context: 'frontend-production'
+      - hold_for_approval:
+          type: approval
+          requires:
+            - test
+          filters:
+            branches:
+              only: main
       - publish:
           context: 'frontend-production'
           requires:
-            - test
+            - hold_for_approval
           filters:
             branches:
               only: main

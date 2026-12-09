@@ -1,0 +1,472 @@
+// swift-interface-format-version: 1.0
+// swift-compiler-version: Apple Swift version 6.1.2 effective-5.10 (swiftlang-6.1.2.1.2 clang-1700.0.13.5)
+// swift-module-flags: -target arm64-apple-ios13.0 -enable-objc-interop -enable-library-evolution -swift-version 5 -enforce-exclusivity=checked -O -enable-experimental-feature DebugDescriptionMacro -module-name PinwheelSDK
+// swift-module-flags-ignorable:  -interface-compiler-version 6.1.2
+import AVFoundation
+import Foundation
+import Security
+import Swift
+import UIKit
+import WebKit
+import _Concurrency
+import _StringProcessing
+import _SwiftConcurrencyShims
+public struct PinwheelAllocation : Swift.Codable {
+  public let type: Swift.String
+  public let value: Swift.Float?
+  public let target: PinwheelSDK.PinwheelTarget?
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct PinwheelBillEvent : Swift.Codable {
+  public init(type: Swift.String, eventName: Swift.String, payload: PinwheelSDK.PinwheelBillPayload)
+  public var type: Swift.String
+  public var eventName: Swift.String
+  public var payload: PinwheelSDK.PinwheelBillPayload
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct PinwheelBillPayload : PinwheelSDK.PinwheelEventPayload {
+  public init(platformId: Swift.String, platformName: Swift.String, frequency: Swift.String, nextPaymentDate: Swift.String, amountCents: Swift.Int)
+  public let platformId: Swift.String
+  public let platformName: Swift.String
+  public let frequency: Swift.String
+  public let nextPaymentDate: Swift.String
+  public let amountCents: Swift.Int
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct PinwheelBillSwitchEvent : Swift.Codable {
+  public init(type: Swift.String, eventName: Swift.String, payload: PinwheelSDK.PinwheelBillSwitchPayload)
+  public var type: Swift.String
+  public var eventName: Swift.String
+  public var payload: PinwheelSDK.PinwheelBillSwitchPayload
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct PinwheelBillSwitchPayload : PinwheelSDK.PinwheelEventPayload {
+  public init(platformId: Swift.String, platformName: Swift.String, isIntegratedSwitch: Swift.Bool, frequency: Swift.String, nextPaymentDate: Swift.String, amountCents: Swift.Int, accountId: Swift.String? = nil)
+  public let platformId: Swift.String
+  public let platformName: Swift.String
+  public let isIntegratedSwitch: Swift.Bool
+  public let frequency: Swift.String
+  public let nextPaymentDate: Swift.String
+  public let amountCents: Swift.Int
+  public let accountId: Swift.String?
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct PinwheelBillSwitchPlatformsAddedPayload : PinwheelSDK.PinwheelEventPayload {
+  public struct Platform : Swift.Codable {
+    public init(id: Swift.String, name: Swift.String)
+    public let id: Swift.String
+    public let name: Swift.String
+    public func encode(to encoder: any Swift.Encoder) throws
+    public init(from decoder: any Swift.Decoder) throws
+  }
+  public init(platforms: [PinwheelSDK.PinwheelBillSwitchPlatformsAddedPayload.Platform])
+  public let platforms: [PinwheelSDK.PinwheelBillSwitchPlatformsAddedPayload.Platform]
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct PinwheelBillSwitchPlatformsAddedEvent : Swift.Codable {
+  public init(type: Swift.String, eventName: Swift.String, payload: PinwheelSDK.PinwheelBillSwitchPlatformsAddedPayload)
+  public var type: Swift.String
+  public var eventName: Swift.String
+  public var payload: PinwheelSDK.PinwheelBillSwitchPlatformsAddedPayload
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct PinwheelCalendarSyncPayload : PinwheelSDK.PinwheelEventPayload {
+  public enum CalendarType : Swift.String, Swift.Codable {
+    case google
+    case outlook
+    public init?(rawValue: Swift.String)
+    public typealias RawValue = Swift.String
+    public var rawValue: Swift.String {
+      get
+    }
+  }
+  public init(calendarType: PinwheelSDK.PinwheelCalendarSyncPayload.CalendarType)
+  public let calendarType: PinwheelSDK.PinwheelCalendarSyncPayload.CalendarType
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct PinwheelCalendarSyncEvent : Swift.Codable {
+  public init(type: Swift.String, eventName: Swift.String, payload: PinwheelSDK.PinwheelCalendarSyncPayload)
+  public var type: Swift.String
+  public var eventName: Swift.String
+  public var payload: PinwheelSDK.PinwheelCalendarSyncPayload
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct PinwheelDDFormCreateEvent : Swift.Codable {
+  public init(type: Swift.String, eventName: Swift.String, payload: PinwheelSDK.PinwheelDDFormCreatePayload)
+  public let type: Swift.String
+  public let eventName: Swift.String
+  public let payload: PinwheelSDK.PinwheelDDFormCreatePayload
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct PinwheelDDFormCreatePayload : PinwheelSDK.PinwheelEventPayload {
+  public init(url: Swift.String)
+  public let url: Swift.String
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct PinwheelError : PinwheelSDK.PinwheelEventPayload {
+  public init(type: Swift.String, code: Swift.String, message: Swift.String, pendingRetry: Swift.Bool)
+  public let type: Swift.String
+  public let code: Swift.String
+  public let message: Swift.String
+  public let pendingRetry: Swift.Bool
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct PinwheelErrorEvent : Swift.Codable {
+  public init(type: Swift.String, eventName: Swift.String, payload: PinwheelSDK.PinwheelError)
+  public let type: Swift.String
+  public let eventName: Swift.String
+  public let payload: PinwheelSDK.PinwheelError
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public protocol PinwheelEventPayload : Swift.Decodable, Swift.Encodable {
+  func jsonString() throws -> Swift.String
+}
+extension PinwheelSDK.PinwheelEventPayload {
+  public func jsonString() throws -> Swift.String
+}
+public enum PinwheelEventType : Swift.String {
+  case open
+  case selectEmployer
+  case selectPlatform
+  case incorrectPlatformGiven
+  case login
+  case loginAttempt
+  case inputAllocation
+  case inputRequired
+  case screenTransition
+  case cardSwitchBegin
+  case ddFormBegin
+  case ddFormCreate
+  case ddFormDownload
+  case exit
+  case success
+  case error
+  case otherEvent
+  case externalAccountConnected
+  case billSwitchSuccess
+  case billSwitchFailure
+  case billRemoved
+  case billAdded
+  case billEdited
+  case billMarkedInactive
+  case billSwitchPlatformsAdded
+  case billSwitchPlatformsRemoved
+  case billCancelSuccess
+  case billCancelFailure
+  case calendarSync
+  case customerTermsAccepted
+  case userActivated
+  case merchantLoginSuccess
+  public init?(rawValue: Swift.String)
+  public typealias RawValue = Swift.String
+  public var rawValue: Swift.String {
+    get
+  }
+}
+public struct PinwheelExitEvent : Swift.Codable {
+  public init(type: Swift.String, eventName: Swift.String, payload: PinwheelSDK.PinwheelExitPayload?)
+  public let type: Swift.String
+  public let eventName: Swift.String
+  public let payload: PinwheelSDK.PinwheelExitPayload?
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct PinwheelExitPayload : PinwheelSDK.PinwheelEventPayload {
+  public init(error: PinwheelSDK.PinwheelError?)
+  public let error: PinwheelSDK.PinwheelError?
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct PinwheelExternalAccountConnectedEvent : Swift.Codable {
+  public init(type: Swift.String, eventName: Swift.String, payload: PinwheelSDK.PinwheelExternalAccountConnectedPayload)
+  public var type: Swift.String
+  public var eventName: Swift.String
+  public var payload: PinwheelSDK.PinwheelExternalAccountConnectedPayload
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct PinwheelExternalAccountConnectedPayload : PinwheelSDK.PinwheelEventPayload {
+  public init(institutionName: Swift.String, accountName: Swift.String)
+  public let institutionName: Swift.String
+  public let accountName: Swift.String
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct PinwheelInputAllocationEvent : Swift.Codable {
+  public init(type: Swift.String, eventName: Swift.String, payload: PinwheelSDK.PinwheelInputAllocationPayload)
+  public var type: Swift.String
+  public var eventName: Swift.String
+  public var payload: PinwheelSDK.PinwheelInputAllocationPayload
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct PinwheelInputAllocationPayload : PinwheelSDK.PinwheelEventPayload {
+  public let action: Swift.String?
+  public let allocation: PinwheelSDK.PinwheelAllocation?
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct PinwheelLoginAttemptEvent : Swift.Codable {
+  public init(type: Swift.String, eventName: Swift.String, payload: PinwheelSDK.PinwheelLoginAttemptPayload)
+  public var type: Swift.String
+  public var eventName: Swift.String
+  public var payload: PinwheelSDK.PinwheelLoginAttemptPayload
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct PinwheelLoginAttemptPayload : PinwheelSDK.PinwheelEventPayload {
+  public init(platformId: Swift.String)
+  public let platformId: Swift.String
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct PinwheelLoginEvent : Swift.Codable {
+  public init(type: Swift.String, eventName: Swift.String, payload: PinwheelSDK.PinwheelLoginPayload)
+  public var type: Swift.String
+  public var eventName: Swift.String
+  public var payload: PinwheelSDK.PinwheelLoginPayload
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct PinwheelLoginPayload : PinwheelSDK.PinwheelEventPayload {
+  public init(accountId: Swift.String, platformId: Swift.String)
+  public let accountId: Swift.String
+  public let platformId: Swift.String
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct PinwheelOtherEventPayload : PinwheelSDK.PinwheelEventPayload {
+  public enum OtherEventPayloadValueType : Swift.String, Swift.Codable {
+    case string
+    case number
+    case boolean
+    public init?(rawValue: Swift.String)
+    public typealias RawValue = Swift.String
+    public var rawValue: Swift.String {
+      get
+    }
+  }
+  public struct OtherEventAttribute : Swift.Codable {
+    public let key: Swift.String
+    public let value: Swift.String
+    public let type: PinwheelSDK.PinwheelOtherEventPayload.OtherEventPayloadValueType
+    public func encode(to encoder: any Swift.Encoder) throws
+    public init(from decoder: any Swift.Decoder) throws
+  }
+  public let name: Swift.String
+  public let payload: Swift.Array<PinwheelSDK.PinwheelOtherEventPayload.OtherEventAttribute>
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct PinwheelOtherEvent : Swift.Codable {
+  public init(type: Swift.String, eventName: Swift.String, payload: PinwheelSDK.PinwheelOtherEventPayload)
+  public var type: Swift.String
+  public var eventName: Swift.String
+  public var payload: PinwheelSDK.PinwheelOtherEventPayload
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct PinwheelParams : Swift.Codable {
+  public init(action: Swift.String?, allocation: PinwheelSDK.PinwheelAllocation?)
+  public let action: Swift.String?
+  public let allocation: PinwheelSDK.PinwheelAllocation?
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct PinwheelScreenTransitionEvent : Swift.Codable {
+  public init(type: Swift.String, eventName: Swift.String, payload: PinwheelSDK.PinwheelScreenTransitionPayload)
+  public var type: Swift.String
+  public var eventName: Swift.String
+  public var payload: PinwheelSDK.PinwheelScreenTransitionPayload
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct PinwheelScreenTransitionPayload : PinwheelSDK.PinwheelEventPayload {
+  public init(screenName: Swift.String, selectedEmployerId: Swift.String?, selectedEmployerName: Swift.String?, selectedPlatformId: Swift.String?, selectedPlatformName: Swift.String?)
+  public let screenName: Swift.String
+  public let selectedEmployerId: Swift.String?
+  public let selectedEmployerName: Swift.String?
+  public let selectedPlatformId: Swift.String?
+  public let selectedPlatformName: Swift.String?
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct PinwheelSelectedEmployerEvent : Swift.Codable {
+  public init(type: Swift.String, eventName: Swift.String, payload: PinwheelSDK.PinwheelSelectedEmployerPayload)
+  public var type: Swift.String
+  public var eventName: Swift.String
+  public var payload: PinwheelSDK.PinwheelSelectedEmployerPayload
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct PinwheelSelectedEmployerPayload : PinwheelSDK.PinwheelEventPayload {
+  public init(selectedEmployerId: Swift.String, selectedEmployerName: Swift.String)
+  public let selectedEmployerId: Swift.String
+  public let selectedEmployerName: Swift.String
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct PinwheelSelectedPlatformEvent : Swift.Codable {
+  public init(type: Swift.String, eventName: Swift.String, payload: PinwheelSDK.PinwheelSelectedPlatformPayload)
+  public var type: Swift.String
+  public var eventName: Swift.String
+  public var payload: PinwheelSDK.PinwheelSelectedPlatformPayload
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct PinwheelSelectedPlatformPayload : PinwheelSDK.PinwheelEventPayload {
+  public init(selectedPlatformId: Swift.String, selectedPlatformName: Swift.String)
+  public let selectedPlatformId: Swift.String
+  public let selectedPlatformName: Swift.String
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct PinwheelSuccessEvent : Swift.Codable {
+  public init(type: Swift.String, eventName: Swift.String, payload: PinwheelSDK.PinwheelSuccessPayload)
+  public var type: Swift.String
+  public var eventName: Swift.String
+  public var payload: PinwheelSDK.PinwheelSuccessPayload
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct PinwheelSuccessPayload : PinwheelSDK.PinwheelEventPayload {
+  public init(accountId: Swift.String, job: Swift.String, params: PinwheelSDK.PinwheelParams?, platformId: Swift.String)
+  public let accountId: Swift.String
+  public let job: Swift.String
+  public let params: PinwheelSDK.PinwheelParams?
+  public let platformId: Swift.String
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct PinwheelTarget : Swift.Codable {
+  public let accountType: Swift.String
+  public let accountName: Swift.String?
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct PinwheelUserActivatedPayload : PinwheelSDK.PinwheelEventPayload {
+  public init(solutionName: Swift.String)
+  public let solutionName: Swift.String
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct PinwheelUserActivatedEvent : Swift.Codable {
+  public init(type: Swift.String, eventName: Swift.String, payload: PinwheelSDK.PinwheelUserActivatedPayload)
+  public var type: Swift.String
+  public var eventName: Swift.String
+  public var payload: PinwheelSDK.PinwheelUserActivatedPayload
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct PinwheelSubscriptionError : Swift.Error {
+  public let code: Swift.String
+  public let message: Swift.String
+}
+public protocol PinwheelDelegate : AnyObject {
+  func onEvent(name: PinwheelSDK.PinwheelEventType, event: (any PinwheelSDK.PinwheelEventPayload)?)
+  func onExit(_ error: PinwheelSDK.PinwheelError?)
+  func onSuccess(_ result: PinwheelSDK.PinwheelSuccessPayload)
+  func onLogin(_ result: PinwheelSDK.PinwheelLoginPayload)
+  func onLoginAttempt(_ result: PinwheelSDK.PinwheelLoginAttemptPayload)
+  func onError(_ error: PinwheelSDK.PinwheelError)
+}
+extension PinwheelSDK.PinwheelDelegate {
+  public func onEvent(name: PinwheelSDK.PinwheelEventType, event: (any PinwheelSDK.PinwheelEventPayload)?)
+  public func onExit(_ error: PinwheelSDK.PinwheelError?)
+  public func onSuccess(_ result: PinwheelSDK.PinwheelSuccessPayload)
+  public func onLogin(_ result: PinwheelSDK.PinwheelLoginPayload)
+  public func onLoginAttempt(_ result: PinwheelSDK.PinwheelLoginAttemptPayload)
+  public func onError(_ error: PinwheelSDK.PinwheelError)
+}
+public enum PinwheelMode : Swift.String, Swift.CaseIterable {
+  case development
+  case sandbox
+  case production
+  public init?(rawValue: Swift.String)
+  public typealias AllCases = [PinwheelSDK.PinwheelMode]
+  public typealias RawValue = Swift.String
+  nonisolated public static var allCases: [PinwheelSDK.PinwheelMode] {
+    get
+  }
+  public var rawValue: Swift.String {
+    get
+  }
+}
+public enum PinwheelEnvironment {
+  case local(linkURL: Swift.String)
+  case staging
+  case production
+}
+extension PinwheelSDK.PinwheelEnvironment {
+  public init(value: Swift.String)
+  public init(value: Swift.String, linkURL: Swift.String?)
+  public var rawValue: Swift.String {
+    get
+  }
+}
+@_spi(SafeLink) public enum AppClipSessionInit : Swift.Equatable {
+  @_spi(SafeLink) case platform(platformId: Swift.String)
+  @_spi(SafeLink) case employer(employerId: Swift.String)
+  @_spi(SafeLink) public static func == (a: PinwheelSDK.AppClipSessionInit, b: PinwheelSDK.AppClipSessionInit) -> Swift.Bool
+}
+public struct PinwheelConfig {
+  public var sdk: Swift.String
+  public var version: Swift.String
+  public let mode: PinwheelSDK.PinwheelMode
+  public let environment: PinwheelSDK.PinwheelEnvironment
+  public var useSecureOrigin: Swift.Bool
+  @_spi(SafeLink) public var appClipSessionInit: PinwheelSDK.AppClipSessionInit?
+  public var linkURL: Swift.String {
+    get
+  }
+  public init(mode: PinwheelSDK.PinwheelMode, environment: PinwheelSDK.PinwheelEnvironment)
+  public init(mode: PinwheelSDK.PinwheelMode, environment: PinwheelSDK.PinwheelEnvironment, sdk: Swift.String, version: Swift.String)
+}
+@objc @_Concurrency.MainActor @preconcurrency public class PinwheelViewController : UIKit.UIViewController, WebKit.WKUIDelegate, WebKit.WKScriptMessageHandler {
+  @_Concurrency.MainActor @preconcurrency public init(token: Swift.String, delegate: any PinwheelSDK.PinwheelDelegate, config: PinwheelSDK.PinwheelConfig, useDarkMode: Swift.Bool = false, useAppBoundDomains: Swift.Bool = false, useAppBoundDomainsForNativeLink: Swift.Bool = false)
+  @_Concurrency.MainActor @preconcurrency convenience public init(token: Swift.String, delegate: any PinwheelSDK.PinwheelDelegate, useDarkMode: Swift.Bool = false, useAppBoundDomains: Swift.Bool = false, useAppBoundDomainsForNativeLink: Swift.Bool = false)
+  @_Concurrency.MainActor @preconcurrency @objc required dynamic public init?(coder: Foundation.NSCoder)
+  @_Concurrency.MainActor @preconcurrency @objc public func userContentController(_ userContentController: WebKit.WKUserContentController, didReceive message: WebKit.WKScriptMessage)
+  @_Concurrency.MainActor @preconcurrency @objc override dynamic public func loadView()
+  @_Concurrency.MainActor @preconcurrency @objc override dynamic public func viewDidLoad()
+  @_Concurrency.MainActor @preconcurrency @objc public func webView(_ webView: WebKit.WKWebView, createWebViewWith configuration: WebKit.WKWebViewConfiguration, for navigationAction: WebKit.WKNavigationAction, windowFeatures: WebKit.WKWindowFeatures) -> WebKit.WKWebView?
+  @objc deinit
+}
+@objc public protocol PinwheelWrapperDelegate {
+  @objc func onEvent(name: Swift.String, event: [Swift.String : Swift.AnyObject])
+}
+@objc @objcMembers @_Concurrency.MainActor @preconcurrency public class PinwheelWrapperVC : UIKit.UIViewController {
+  @objc @_Concurrency.MainActor @preconcurrency public init(token: Swift.String, delegate: any PinwheelSDK.PinwheelWrapperDelegate, useDarkMode: Swift.Bool = false, useAppBoundDomains: Swift.Bool = false, useAppBoundDomainsForNativeLink: Swift.Bool = false)
+  @objc @_Concurrency.MainActor @preconcurrency public init(token: Swift.String, delegate: any PinwheelSDK.PinwheelWrapperDelegate, sdk: Swift.String, version: Swift.String, useDarkMode: Swift.Bool = false, useAppBoundDomains: Swift.Bool = false, useAppBoundDomainsForNativeLink: Swift.Bool = false)
+  @_Concurrency.MainActor @preconcurrency @objc required dynamic public init?(coder: Foundation.NSCoder)
+  @_Concurrency.MainActor @preconcurrency @objc override dynamic public func viewDidLoad()
+  @objc deinit
+}
+extension PinwheelSDK.PinwheelWrapperVC : PinwheelSDK.PinwheelDelegate {
+  @_Concurrency.MainActor @preconcurrency public func onEvent(name: PinwheelSDK.PinwheelEventType, event: (any PinwheelSDK.PinwheelEventPayload)?)
+}
+extension PinwheelSDK.PinwheelCalendarSyncPayload.CalendarType : Swift.Equatable {}
+extension PinwheelSDK.PinwheelCalendarSyncPayload.CalendarType : Swift.Hashable {}
+extension PinwheelSDK.PinwheelCalendarSyncPayload.CalendarType : Swift.RawRepresentable {}
+extension PinwheelSDK.PinwheelEventType : Swift.Equatable {}
+extension PinwheelSDK.PinwheelEventType : Swift.Hashable {}
+extension PinwheelSDK.PinwheelEventType : Swift.RawRepresentable {}
+extension PinwheelSDK.PinwheelOtherEventPayload.OtherEventPayloadValueType : Swift.Equatable {}
+extension PinwheelSDK.PinwheelOtherEventPayload.OtherEventPayloadValueType : Swift.Hashable {}
+extension PinwheelSDK.PinwheelOtherEventPayload.OtherEventPayloadValueType : Swift.RawRepresentable {}
+extension PinwheelSDK.PinwheelMode : Swift.Equatable {}
+extension PinwheelSDK.PinwheelMode : Swift.Hashable {}
+extension PinwheelSDK.PinwheelMode : Swift.RawRepresentable {}

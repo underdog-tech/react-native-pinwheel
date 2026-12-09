@@ -97,7 +97,7 @@ class Pinwheel : FrameLayout {
           val pinwheelFragment = PinwheelFragment.newInstanceWithAdvancedOptions(
             it,
             "react native",
-            "4.1.0",
+            "4.2.0",
             getReactNativeVersion(),
             this.handleInsets,
             this.useDarkMode,

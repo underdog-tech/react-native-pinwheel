@@ -10,6 +10,10 @@ Pinwheel SDK for React Native
 $ npm install --save @pinwheel/react-native-pinwheel
 ```
 
+### iOS Notes
+
+The Pinwheel iOS SDK (`PinwheelSDK.xcframework`) is bundled inside this npm package and no longer pulls from CocoaPods trunk. No `Podfile` or Expo config changes are required. If you previously added `pod 'PinwheelSDK'` directly to your `Podfile`—or another dependency in your app pulls in the `PinwheelSDK` CocoaPods pod—remove that separate `PinwheelSDK` dependency to avoid duplicate vendored framework conflicts during `pod install`.
+
 ## Configuration
 Some platform integrations may require camera access for verification purposes. On Android, storage access is also required to enable direct deposit form downloads on API level 28 (Android 9) and below.
 Ensure the following permissions are configured in your project:
