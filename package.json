@@ -1,6 +1,6 @@
 {
   "name": "@pinwheel/react-native-pinwheel",
-  "version": "4.1.0",
+  "version": "4.2.0",
   "type": "module",
   "main": "src/index.ts",
   "types": "src/index.ts",
@@ -13,7 +13,6 @@
     "android",
     "ios",
     "RNPinwheelSDK.podspec",
-    "PinwheelLinkSDKObjC",
     "!android/build",
     "!ios/build",
     "!**/__tests__",

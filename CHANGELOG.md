@@ -4,7 +4,14 @@ All notable changes to this project will be documented in this file.
 
 # 4.x Releases
 
-- `4.x` Releases - [4.0.0](#400) | [4.0.1](#401) | [4.0.2](#402) | [4.0.3](#403) | [4.1.0](#410)
+- `4.x` Releases - [4.0.0](#400) | [4.0.1](#401) | [4.0.2](#402) | [4.0.3](#403) | [4.1.0](#410) | [4.2.0](#420)
+
+---
+
+### [4.2.0](https://www.npmjs.com/package/@pinwheel/react-native-pinwheel/v/4.2.0)
+
+- Bundle `PinwheelSDK.xcframework` (4.1.1, which adds SSE support for Link) directly inside the npm package, removing the dependency on CocoaPods trunk. No `Podfile` changes are required (remove any manual or transitive `PinwheelSDK` CocoaPods dependency if present).
+- Remove unused Ruby `Gemfile`s and add CI verification for the vendored iOS binary.
 
 ---
 

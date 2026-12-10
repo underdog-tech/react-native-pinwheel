@@ -13,11 +13,12 @@ Pod::Spec.new do |s|
   s.author          = package["author"]
   s.source          = { :git => package["repository"], :tag => "#{s.version}" }
 
-  s.source_files    = "ios/**/*.{h,m,mm,swift}"
+  # Non-recursive on purpose: do not use **/* + exclude_files, because CocoaPods
+  # applies exclude_files to vendored_frameworks too and drops PinwheelSDK.xcframework.
+  s.source_files        = "ios/*.{h,m,mm,swift}"
+  s.vendored_frameworks = "ios/Frameworks/PinwheelSDK.xcframework"
 
   s.pod_target_xcconfig = { 'DEFINES_MODULE' => 'YES' }
 
   install_modules_dependencies(s)
-
-  s.dependency 'PinwheelSDK', '4.1.0'
 end
